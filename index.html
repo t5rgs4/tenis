@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Теннисный уголок</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Теннисный уголок</h1>
+
+  <section id="match">
+    <h2>Табло партии</h2>
+    <div class="row">
+      <input id="name-a" value="Игрок 1" aria-label="Имя первого игрока">
+      <input id="name-b" value="Игрок 2" aria-label="Имя второго игрока">
+    </div>
+    <div class="players">
+      <div class="player" id="card-a">
+        <div id="label-a">Игрок 1</div>
+        <div class="score" id="score-a">0</div>
+        <button data-player="a">+1</button>
+      </div>
+      <div class="player" id="card-b">
+        <div id="label-b">Игрок 2</div>
+        <div class="score" id="score-b">0</div>
+        <button data-player="b">+1</button>
+      </div>
+    </div>
+    <p id="status"></p>
+    <div class="row">
+      <button id="undo" class="ghost">Отменить последнее очко</button>
+      <button id="newgame" class="ghost">Новая игра</button>
+    </div>
+  </section>
+
+  <section id="line">
+    <h2>Очередь к столу</h2>
+    <div class="now">Сейчас у стола: <b id="now">—</b></div>
+    <div class="row">
+      <input id="q-name" placeholder="Имя" aria-label="Имя для очереди">
+      <button id="q-add">Встать в очередь</button>
+    </div>
+    <p class="hint">Пиши имя и первую букву фамилии</p>
+    <p id="q-msg"></p>
+    <ul id="q-list"></ul>
+    <div class="row">
+      <button id="next">Следующий</button>
+      <button id="q-clear" class="ghost">Очистить</button>
+    </div>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script src="render.js"></script>
+<script src="actions.js"></script>
+</body>
+</html>

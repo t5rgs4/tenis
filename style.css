@@ -1,0 +1,26 @@
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #111; }
+main { max-width: 680px; margin: 32px auto; padding: 0 20px; }
+h1 { font-size: 2rem; margin: 0 0 24px; }
+h2 { font-size: 1.25rem; margin: 0 0 14px; }
+section { border: 2px solid #E5E1EC; border-radius: 14px; padding: 18px; margin-bottom: 22px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+button { font: inherit; padding: 9px 14px; border-radius: 8px; border: 2px solid #833AE0;
+         background: #833AE0; color: #fff; cursor: pointer; }
+button.ghost { background: #fff; color: #833AE0; }
+button:disabled { opacity: .45; cursor: default; }
+button:focus-visible, input:focus-visible { outline: 3px solid #111; outline-offset: 2px; }
+input { font: inherit; padding: 8px 10px; border: 2px solid #E5E1EC; border-radius: 8px; flex: 1 1 160px; }
+.players { display: flex; gap: 12px; flex-wrap: wrap; }
+.player { flex: 1 1 200px; border: 2px solid #E5E1EC; border-radius: 12px; padding: 14px; }
+.player.serving { border-color: #E5E1EC; }
+.score { font: 700 3.4rem/1 ui-monospace, Consolas, monospace; margin: 8px 0 12px; }
+#status { font-weight: 700; color: #1F9D55; min-height: 1.2em; }
+.now { border: 2px dashed #833AE0; border-radius: 12px; padding: 12px; margin-bottom: 14px; }
+.now b { font-size: 1.4rem; }
+#q-list { list-style: none; padding: 0; margin: 0 0 12px; }
+#q-list li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #E5E1EC; }
+.pos { min-width: 2ch; font-weight: 700; color: #833AE0; }
+.nm { flex: 1; }
+.wait { color: #6B6B76; font-size: .9rem; }
+#q-msg { color: #D6336C; font-weight: 700; min-height: 1.2em; margin: 0 0 8px; }
+#next { background: #1F9D55; border-color: #1F9D55; }
