@@ -62,3 +62,31 @@ document.getElementById('name-b').addEventListener('input', renderMatch);
 setInterval(renderQueue, 5000);
 renderMatch();
 renderQueue();
+
+// Тема
+const themeBtn = document.getElementById('theme-toggle');
+
+function applyTheme(dark) {
+  document.body.classList.toggle('dark', dark);
+  themeBtn.textContent = dark ? 'Светлая тема' : 'Тёмная тема';
+  try {
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
+  } catch (e) {}
+}
+
+themeBtn.addEventListener('click', () => {
+  applyTheme(!document.body.classList.contains('dark'));
+});
+
+// Восстановление темы при загрузке
+let savedTheme = null;
+try {
+  savedTheme = localStorage.getItem('theme');
+} catch (e) {}
+
+applyTheme(savedTheme === 'dark');
+
+// Первый запуск
+setInterval(renderQueue, 5000);
+renderMatch();
+renderQueue();

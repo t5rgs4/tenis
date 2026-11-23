@@ -24,3 +24,58 @@ input { font: inherit; padding: 8px 10px; border: 2px solid #E5E1EC; border-radi
 .wait { color: #6B6B76; font-size: .9rem; }
 #q-msg { color: #D6336C; font-weight: 700; min-height: 1.2em; margin: 0 0 8px; }
 #next { background: #1F9D55; border-color: #1F9D55; }
+
+body.dark {
+    background: #14121a;
+    color: #eee;
+  }
+  
+  body.dark section {
+    border-color: #2e2a3a;
+  }
+  
+  body.dark input {
+    background: #1f1b29;
+    color: #eee;
+    border-color: #2e2a3a;
+  }
+  
+  body.dark .player {
+    border-color: #2e2a3a;
+  }
+  
+  body.dark .now {
+    border-color: #a06ee0;
+  }
+  
+  body.dark #q-list li {
+    border-bottom-color: #2e2a3a;
+  }
+  
+  body.dark .wait {
+    color: #a9a9b8;
+  }
+  
+  body.dark button.ghost {
+    background: #1f1b29;
+    color: #b98ef0;
+    border-color: #833AE0;
+  }
+  
+  body.dark button:focus-visible,
+  body.dark input:focus-visible {
+    outline-color: #fff;
+  }
+  
+  body.dark #status {
+    color: #4ade80;
+  }
+  
+  body.dark #q-msg {
+    color: #f472a6;
+  }
+  
+  /* Плавный переход */
+  body, section, input, .player, button, #q-list li {
+    transition: background-color .2s, color .2s, border-color .2s;
+  }
