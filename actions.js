@@ -7,6 +7,7 @@ document.getElementById('q-add').addEventListener('click', () => {
   const name = field.value.trim();
   say('');
   if (name === '') { say('Введи имя'); return; }
+  if (name.length > 20) { say('Имя слишком длинное'); return; }
   if (queue.length >= LIMIT) { say('Мест нет: в очереди уже ' + LIMIT + ' человек'); return; }
   if (queue.some((p) => key(p.name) === key(name))) { say(name + ' уже в очереди'); return; }
   queue.push({ name: name, since: Date.now() });
