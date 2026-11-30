@@ -37,3 +37,17 @@ function server() {
   const index = (s.a >= 6 && s.b >= 6) ? total : Math.floor(total / 2);
   return index % 2 === 0 ? 'a' : 'b';
 }
+
+// Победители
+let winners = [];
+
+function addWinner(name) {
+  const k = key(name);
+  const existing = winners.find((w) => key(w.name) === k);
+  if (existing) {
+    existing.wins += 1;
+  } else {
+    winners.push({ name: name.trim(), wins: 1 });
+  }
+  winners.sort((x, y) => y.wins - x.wins || x.name.localeCompare(y.name));
+}

@@ -19,6 +19,8 @@ document.getElementById('next').addEventListener('click', () => {
   if (queue.length === 0) { say('Очередь пуста'); return; }
   say('');
   playing = queue.shift().name;
+  history = [];          // обнуляем счёт партии
+  renderMatch();         // перерисовываем табло
   renderQueue();
 });
 
@@ -49,7 +51,16 @@ document.querySelectorAll('[data-player]').forEach((btn) => {
 // Отмена и новая игра меняют историю очков и перерисовывают табло
 function changeHistory(action) {
   if (action === 'undo' && history.length > 0) history.pop();
-  if (action === 'new') history = [];
+  if (action === 'new') {
+    const w = winner();
+    if (w) {
+      const nameA = document.getElementById('name-a').value || 'Игрок 1';
+      const nameB = document.getElementById('name-b').value || 'Игрок 2';
+      addWinner(w === 'a' ? nameA : nameB);
+      renderWinners();
+    }
+    history = [];
+  }
   renderMatch();
 }
 
@@ -58,11 +69,6 @@ document.getElementById('newgame').addEventListener('click', () => changeHistory
 
 document.getElementById('name-a').addEventListener('input', renderMatch);
 document.getElementById('name-b').addEventListener('input', renderMatch);
-
-// Первый запуск
-setInterval(renderQueue, 5000);
-renderMatch();
-renderQueue();
 
 // Тема
 const themeBtn = document.getElementById('theme-toggle');
@@ -91,3 +97,4 @@ applyTheme(savedTheme === 'dark');
 setInterval(renderQueue, 5000);
 renderMatch();
 renderQueue();
+renderWinners();
