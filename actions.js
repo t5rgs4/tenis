@@ -16,11 +16,49 @@ document.getElementById('q-add').addEventListener('click', () => {
 });
 
 document.getElementById('next').addEventListener('click', () => {
-  if (queue.length === 0) { say('Очередь пуста'); return; }
   say('');
+
+  const fieldA = document.getElementById('name-a');
+  const fieldB = document.getElementById('name-b');
+  const valA = fieldA.value.trim();
+  const valB = fieldB.value.trim();
+
+  const freeA = valA === '';
+  const freeB = valB === '';
+
+  // 1. Если сейчас у стола кто-то есть — сначала перемещаем его на табло
+  if (playing) {
+    const w = winner();
+    const current = playing;
+
+    if (w) {
+      const nameA = valA || 'Игрок 1';
+      const nameB = valB || 'Игрок 2';
+      addWinner(w === 'a' ? nameA : nameB);
+      renderWinners();
+
+      const loserField = document.getElementById(w === 'a' ? 'name-b' : 'name-a');
+      loserField.value = current;
+    } else if (freeA) {
+      fieldA.value = current;
+    } else if (freeB) {
+      fieldB.value = current;
+    }
+
+    history = [];
+    playing = null;
+    renderMatch();
+  }
+
+  // 2. Теперь берём следующего из очереди
+  if (queue.length === 0) {
+    say('Очередь пуста');
+    renderQueue();
+    return;
+  }
+
   playing = queue.shift().name;
-  history = [];          // обнуляем счёт партии
-  renderMatch();         // перерисовываем табло
+  renderMatch();
   renderQueue();
 });
 
@@ -42,6 +80,9 @@ document.getElementById('q-clear').addEventListener('click', () => {
 // Партия
 document.querySelectorAll('[data-player]').forEach((btn) => {
   btn.addEventListener('click', () => {
+    const valA = document.getElementById('name-a').value.trim();
+    const valB = document.getElementById('name-b').value.trim();
+    if (valA === '' || valB === '') return;
     if (winner()) return;
     history.push(btn.dataset.player);
     renderMatch();
@@ -60,6 +101,9 @@ function changeHistory(action) {
       renderWinners();
     }
     history = [];
+    // Стираем имена игроков — нужно ввести обоих заново
+    document.getElementById('name-a').value = '';
+    document.getElementById('name-b').value = '';
   }
   renderMatch();
 }

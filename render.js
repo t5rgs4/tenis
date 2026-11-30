@@ -29,16 +29,30 @@ function renderMatch() {
   const s = score();
   const w = winner();
   const serve = server();
-  const nameA = document.getElementById('name-a').value || 'Игрок 1';
-  const nameB = document.getElementById('name-b').value || 'Игрок 2';
+  const valA = document.getElementById('name-a').value.trim();
+  const valB = document.getElementById('name-b').value.trim();
+  const nameA = valA || 'Игрок 1';
+  const nameB = valB || 'Игрок 2';
+  const ready = valA !== '' && valB !== '';
+
   document.getElementById('score-a').textContent = s.a;
   document.getElementById('score-b').textContent = s.b;
   document.getElementById('label-a').textContent = nameA + (!w && serve === 'a' ? ' • подача' : '');
   document.getElementById('label-b').textContent = nameB + (!w && serve === 'b' ? ' • подача' : '');
   document.getElementById('card-a').classList.toggle('serving', !w && serve === 'a');
   document.getElementById('card-b').classList.toggle('serving', !w && serve === 'b');
-  document.querySelectorAll('[data-player]').forEach((b) => { b.disabled = w !== null; });
-  document.getElementById('status').textContent = w ? 'Победил ' + (w === 'a' ? nameA : nameB) : '';
+
+  document.querySelectorAll('[data-player]').forEach((b) => {
+    b.disabled = w !== null || !ready;
+  });
+
+  if (w) {
+    document.getElementById('status').textContent = 'Победил ' + (w === 'a' ? nameA : nameB);
+  } else if (!ready) {
+    document.getElementById('status').textContent = 'Впиши имена обоих игроков, чтобы начать';
+  } else {
+    document.getElementById('status').textContent = '';
+  }
 }
 
 function renderWinners() {

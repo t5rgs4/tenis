@@ -14,19 +14,19 @@
   <section id="match">
     <h2>Табло партии</h2>
     <div class="row">
-      <input id="name-a" value="Игрок 1" aria-label="Имя первого игрока">
-      <input id="name-b" value="Игрок 2" aria-label="Имя второго игрока">
+      <input id="name-a" placeholder="Игрок 1" aria-label="Имя первого игрока">
+      <input id="name-b" placeholder="Игрок 2" aria-label="Имя второго игрока">
     </div>
     <div class="players">
       <div class="player" id="card-a">
         <div id="label-a">Игрок 1</div>
         <div class="score" id="score-a">0</div>
-        <button data-player="a">+1</button>
+        <button data-player="a" disabled>+1</button>
       </div>
       <div class="player" id="card-b">
         <div id="label-b">Игрок 2</div>
         <div class="score" id="score-b">0</div>
-        <button data-player="b">+1</button>
+        <button data-player="b" disabled>+1</button>
       </div>
     </div>
     <p id="status"></p>
@@ -44,7 +44,7 @@
 
   <section id="line">
     <h2>Очередь к столу</h2>
-    <div class="now">Сейчас у стола: <b id="now">—</b></div>
+    <div class="now">Следующий в очереди: <b id="now">—</b></div>
     <div class="row">
       <input id="q-name" placeholder="Имя" aria-label="Имя для очереди">
       <button id="q-add">Встать в очередь</button>
